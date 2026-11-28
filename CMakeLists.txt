@@ -37,8 +37,10 @@ add_library(
     include/response.h
     src/header.c
     include/header.h
-    include/serve.h
     src/serve.c
+    include/serve.h
+    src/mime.c
+    include/mime.h
 )
 
 # So, we can have headers from different directories added to each other with a relative path to the project directory.
@@ -66,6 +68,7 @@ target_link_libraries(
 set(TEST_FILES
     tests/test_request.c
     tests/test_response.c
+    tests/test_mime.c
 )
 
 foreach(test_src ${TEST_FILES})

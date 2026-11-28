@@ -4,4 +4,6 @@ typedef struct Content {
     char* mime_type;
 } Content;
 
-int read_file();
+int is_valid_path(char* path, char* start_path);
+void read_file(char* path, char* start_path, Content* content);
+void content_free(Content* content);

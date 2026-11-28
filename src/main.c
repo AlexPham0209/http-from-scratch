@@ -1,6 +1,7 @@
 #include "server.h"
+#include <stdio.h>
 #include <stdlib.h>
-
+#include "serve.h"
 #define IP_ADDRESS "127.0.0.1"
 #define PORT 3000
 

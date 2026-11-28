@@ -127,6 +127,7 @@ void* handle_connection(void* ptr) {
     // Parse response to string and send it to client 
     char* message = response_to_string(response);
     if (message == NULL) {
+        perror("Unable to properly parse the response struct");
         close_connection(fd, request, response, NULL, connection_info);
         return NULL;
     }
@@ -154,10 +155,12 @@ void close_connection(int fd, Request* request, Response* response, char* messag
     if (connection_info != NULL) {
         int* connections = connection_info->connections;
         pthread_mutex_t* connection_mutex = connection_info->connection_mutex;
-    
-        pthread_mutex_lock(connection_mutex);
-        (*connections)--;
-        pthread_mutex_unlock(connection_mutex);
+        
+        if (connections != NULL && connection_mutex != NULL) {
+            pthread_mutex_lock(connection_mutex);
+            (*connections)--;
+            pthread_mutex_unlock(connection_mutex);
+        }
         
         if (connection_info->address != NULL)
             free(connection_info->address);

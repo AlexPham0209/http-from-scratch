@@ -1,32 +1,23 @@
 {
-  description = "A CMake and Clang development shell";
+  description = "HTTP From Scratch";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { nixpkgs, flake-utils, ... }:
-    flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = import nixpkgs { inherit system; };
-        llvm = pkgs.llvmPackages;
-      in
-      {
-        devShells.default = pkgs.mkShell.override { stdenv = llvm.stdenv; } {
-          packages = [
-            # C and C++ tools
-            pkgs.cmake
-            pkgs.ninja
-            llvm.clang-tools
-
-            # other tools
-            pkgs.just
-            pkgs.fd
-            pkgs.nixfmt
-          ];
-        };
-      }
-    );
+  outputs = { self, nixpkgs }:
+    let 
+      pkgs = nixpkgs.legacyPackages."x86_64-linux";
+    in {
+      devShells."x86_64-linux".default = pkgs.mkShell { 
+        stdenv = pkgs.clangStdenv; 
+        packages = with pkgs; [
+          nixfmt
+          just
+          cmake
+          clang-tools
+          ninja
+        ];
+      };
+    };
 }

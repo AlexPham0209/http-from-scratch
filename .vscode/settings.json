@@ -6,10 +6,10 @@
     },
     "clangd.path": "clangd",
     "clangd.arguments": [
-        "--query-driver=/nix/store/*/bin/clang*",
         "--background-index",
         "--clang-tidy"
     ],
+    "nixEnvSelector.suggestion": false,
     "nixEnvSelector.nixFile": "${workspaceFolder}/flake.nix",
     "nixEnvSelector.useFlakes": true,
     "nixEnvSelector.flakeShell": "default"

@@ -1,4 +1,5 @@
 #include "request.h"
+#include "header.h"
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
@@ -80,7 +81,7 @@ Request* request_parse(char* request) {
 
     // Parsing body
     char* body = curr;
-    
+     
     // Setting request object
     Request* req = malloc(sizeof(Request));
     if (req == NULL) {
@@ -95,6 +96,10 @@ Request* request_parse(char* request) {
     req->method = method;
     req->version = version;
     req->body = body;
+
+    // Length of body is either directly specified using the Content-Length header
+    Header* content_length = headers_get(headers, "Content-Length");
+    req->content_length = content_length ? atoi(content_length->value) : strlen(body);
 
     return req;
 }

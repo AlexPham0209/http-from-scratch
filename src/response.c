@@ -9,6 +9,15 @@ void response_init(Response* response, char* version, int status_code, char* rea
     response->version = version ? strdup(version) : NULL;
     response->status_code = status_code;
     response->reason_phrase = reason_phrase ? strdup(reason_phrase) : NULL;
+
+    // If Content-Length header is not in current list of headers, add new content length header
+    if (headers_get(headers, "Content-Length") == NULL) {
+        char len[20];
+        sprintf(len,"%ld", body ? strlen(body) : 0);
+        Header content_length = { "Content-Length", len };
+        headers_add(headers, content_length);
+    }
+
     response->headers = headers;
     response->body = body ? strdup(body) : NULL;
 }
@@ -68,10 +77,11 @@ size_t calculate_response_length(Response* response) {
     }
 
     // Get body size
-    size_t body_size = snprintf(NULL, 0, "\r\n%s", response->body);
- 
+    Header* header = headers_get(headers, "Content-Length");
+    size_t body_size = header ? atoi(header->value) : response->body ? strlen(response->body) : 0;
+    
     // The size of the response will be the sum of the status line, header, and body length plus the empty line (\r\n) 
-    return status_line_size + headers_size + body_size;
+    return status_line_size + headers_size + body_size + 2;
 }
 
 void response_free(Response* response) {

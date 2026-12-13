@@ -14,4 +14,5 @@ typedef struct Headers {
 
 void headers_init(Headers* headers, size_t initial_capacity);
 void headers_add(Headers* headers, Header header);
+Header* headers_get(Headers* headers, char* name);
 void headers_free(Headers* headers);

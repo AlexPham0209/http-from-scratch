@@ -20,6 +20,7 @@ Response* handle(Request* request) {
     headers_add(headers, (Header){"Server", "Apache"});
     headers_add(headers, (Header){"Content-Type", "application/json"});
     headers_add(headers, (Header){"Last-Modified", "Sun, 15 Nov 2026 9:45:00 EST"}); 
+    headers_add(headers, (Header){"Content-Length", "10"});
 
     // Body 
     char* body = "{message: \"This is the response wow\"}";

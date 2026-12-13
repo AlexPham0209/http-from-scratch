@@ -17,6 +17,7 @@ typedef struct Request {
     char* version;
     Headers* headers;
     char* body;
+    size_t content_length; 
 } Request;
 
 char* get_line(char** str);

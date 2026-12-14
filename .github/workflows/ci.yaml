@@ -16,13 +16,9 @@ jobs:
         sudo apt-get update
         sudo apt-get install cmake clang clang-tools
 
-    - name: Build project
+    - name: Build project and run unit tests
       run: |
         cmake -B build
         cd build
         cmake --build . 
-
-    - name: Run unit tests
-      run: |
         ctest --output-on-failure .
-    

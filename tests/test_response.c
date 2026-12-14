@@ -38,7 +38,6 @@ void test_response_to_string() {
                    "Content-Length: 35\r\n"
                    "\r\n"
                    "{\"message\": \"This is the response\"}";
-  printf("%s\n", actual);
   TEST_ASSERT_EQUAL(strlen(expected), strlen(actual));
   TEST_ASSERT_EQUAL_STRING(expected, actual);
 
@@ -138,7 +137,6 @@ void test_response_to_string_increased_content_length() {
                    "Content-Length: 500\r\n"
                    "\r\n"
                    "{\"message\": \"This is the response\"}";
-  printf("%s\n", actual);
   TEST_ASSERT_EQUAL(strlen(expected), strlen(actual));
   TEST_ASSERT_EQUAL_STRING(expected, actual);
 

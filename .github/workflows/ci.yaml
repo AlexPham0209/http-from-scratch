@@ -18,6 +18,8 @@ jobs:
 
     - name: Build project and run unit tests
       run: |
+        export CC=/usr/bin/clang
+        export CXX=/usr/bin/clang++
         cmake -B build
         cd build
         cmake --build . 

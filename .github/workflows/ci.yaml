@@ -1,0 +1,26 @@
+name: Run Unit Tests
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install cmake clang clang-tools
+    
+    - name: Build project
+      run: |
+        cmake -S . -B build
+        cd build
+        cmake --build . 
+
+    - name: Run Unit test
+      run: |
+        ctest --output-on-failure .
+    

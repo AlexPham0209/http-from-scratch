@@ -37,8 +37,8 @@ add_library(
     include/response.h
     src/header.c
     include/header.h
-    src/serve.c
-    include/serve.h
+    src/file.c
+    include/file.h
     src/mime.c
     include/mime.h
 )
@@ -69,6 +69,7 @@ set(TEST_FILES
     tests/test_request.c
     tests/test_response.c
     tests/test_mime.c
+    tests/test_file.c
 )
 
 foreach(test_src ${TEST_FILES})

@@ -12,6 +12,9 @@ void response_init(Response *response, char *version, int status_code,
   response->status_code = status_code;
   response->reason_phrase = reason_phrase ? strdup(reason_phrase) : NULL;
 
+  if (headers == NULL)
+    headers = malloc(sizeof(Headers));
+
   // If Content-Length header is not in current list of headers, add new content
   // length header
   if (headers_get(headers, "Content-Length") == NULL) {

@@ -21,6 +21,9 @@ void headers_add(Headers *headers, Header header) {
 }
 
 Header *headers_get(Headers *headers, char *name) {
+  if (headers == NULL)
+    return NULL;
+
   for (int i = 0; i < headers->size; ++i) {
     Header *header = &headers->data[i];
     if (strcmp(header->key, name) == 0)

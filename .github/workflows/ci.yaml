@@ -16,8 +16,7 @@ jobs:
  
     - name: Build project
       run: |
-        ls . 
-        cmake -S . -B build
+        cmake -B build
         cd build
         cmake --build . 
 

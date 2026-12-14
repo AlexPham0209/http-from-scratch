@@ -14,6 +14,10 @@ jobs:
         sudo apt-get update
         sudo apt-get install cmake clang clang-tools
  
+    - name: Show working directory
+      run: |
+        ls
+
     - name: Build project
       run: |
         cmake -B build

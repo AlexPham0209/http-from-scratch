@@ -4,6 +4,7 @@
 #include <string.h>
 #include <strings.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 #include "serve.h"
 #include "mime.h"
 
@@ -24,6 +25,11 @@ int is_valid_path(char *path, char* start_path) {
 
     // Absolute paths are not allowed        
     if (strcmp(path, real_path) == 0) 
+        return 0;
+    
+    // Paths that are not regular files are not allowed
+    struct stat s;
+    if(stat(path,&s) == 0 && !(s.st_mode & S_IFREG)) 
         return 0;
     
     // If the start of the real path is the same as the real path of the starting directory, then it is valid 

@@ -1,5 +1,5 @@
 {
-  description = "Advent of Code Day 3";
+  description = "HTTP from Scratch";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -12,7 +12,6 @@
       pkgs = import nixpkgs { inherit system; };
     in
     {
-      
       devShells.${system}.default =
         (pkgs.mkShell.override { stdenv = pkgs.clangStdenv; }) {
           packages = with pkgs; [

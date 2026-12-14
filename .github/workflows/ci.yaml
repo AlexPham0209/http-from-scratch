@@ -13,14 +13,15 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install cmake clang clang-tools
-    
+ 
     - name: Build project
       run: |
+        ls . 
         cmake -S . -B build
         cd build
         cmake --build . 
 
-    - name: Run Unit test
+    - name: Run unit tests
       run: |
         ctest --output-on-failure .
     

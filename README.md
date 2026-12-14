@@ -18,4 +18,7 @@ cmake -B path/to/build
 cmake --build path/to/build
 ```
 
-Once the project is built, you can run the resulting executable, http_server, in the build directory.  
+Once the project is built, you can run the resulting executable, http_server, in the build directory. Optionally, you can pass in the relative/absolute path of the directory containing the static files to serve to client. 
+```
+./http_server path/to/static
+``` 

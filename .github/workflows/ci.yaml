@@ -16,7 +16,7 @@ jobs:
  
     - name: Show working directory
       run: |
-        ls
+        echo "brhu"
 
     - name: Build project
       run: |
